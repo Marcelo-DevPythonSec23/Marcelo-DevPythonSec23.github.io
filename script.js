@@ -173,6 +173,58 @@ function init() {
   setupFilters();
   setupContactForm();
   createParticles();
+  setupContactProtocol();
 }
 
 window.addEventListener('DOMContentLoaded', init);
+
+/* Contact protocol interactions */
+function showToast(message = 'Informação copiada para área de transferência.') {
+  let toast = document.querySelector('.toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = '<span class="check">✓</span><span class="toast-msg"></span>';
+    document.body.appendChild(toast);
+  }
+  toast.querySelector('.toast-msg').textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+function setupContactProtocol() {
+  const links = document.querySelectorAll('.contact-link');
+  links.forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const type = el.dataset.type;
+      const value = el.dataset.value;
+
+      // copy to clipboard
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(value).then(() => {
+          showToast('✓ Informação copiada para área de transferência.');
+        }).catch(() => {
+          showToast('✓ Copiado (fallback)');
+        });
+      }
+
+      // Visual terminal active microinteraction
+      el.classList.add('active');
+      setTimeout(() => el.classList.remove('active'), 720);
+
+      // Allow default navigation for mailto and external links, but also try to open WhatsApp explicit url
+      if (type === 'whatsapp') {
+        // will open in new tab by default from href; ensure windows.open fallback
+        window.open(el.href, '_blank', 'noopener');
+        e.preventDefault();
+      } else if (type === 'email') {
+        // allow mailto to open
+        // do nothing (default) so mail client opens
+      } else if (type === 'linkedin' || type === 'github') {
+        // open in new tab
+        window.open(el.href, '_blank', 'noopener');
+        e.preventDefault();
+      }
+    });
+  });
+}

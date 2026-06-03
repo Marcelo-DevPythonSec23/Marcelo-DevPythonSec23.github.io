@@ -271,30 +271,49 @@
 
       <section class="contact section" id="contact">
         <div class="section-header reveal">
-          <span class="section-label">Contato</span>
-          <h2>Conectar e colaborar</h2>
-          <p>Envie uma mensagem para discutir projetos, segurança e infraestrutura.</p>
+          <span class="section-label">CONTACT_PROTOCOL.exe</span>
+          <h2>Escolha um canal seguro para comunicação profissional.</h2>
         </div>
-        <div class="contact-shell reveal">
-          <form id="contactForm" novalidate>
-            <div class="form-field">
-              <label for="name">Nome</label>
-              <input type="text" id="name" name="name" placeholder="Seu nome" required>
-              <span class="field-error" id="nameError"></span>
+
+        <div class="contact-terminal reveal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
             </div>
-            <div class="form-field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="seu@contato.com" required>
-              <span class="field-error" id="emailError"></span>
+            <div class="terminal-title">contact@cyberdeck</div>
+          </div>
+          <div class="terminal-body contact-terminal-body" aria-live="polite">
+            <pre class="terminal-output contact-terminal-output">$ contact --show
+
+[EMAIL]
+devmarcelo309vg@gmail.com
+
+[WHATSAPP]
++55 13 99633-9215
+
+[LINKEDIN]
+linkedin.com/in/dev-marcelo-souza-581293413
+
+[GITHUB]
+github.com/Marcelo-DevPythonSec23
+
+STATUS:
+● AVAILABLE FOR OPPORTUNITIES
+            </pre>
+
+            <div class="contact-grid">
+              <a href="mailto:devmarcelo309vg@gmail.com" class="contact-link" data-type="email" data-value="devmarcelo309vg@gmail.com">EMAIL · devmarcelo309vg@gmail.com</a>
+              <a href="https://wa.me/5513996339215" class="contact-link" data-type="whatsapp" data-value="+55 13 99633-9215" target="_blank" rel="noopener">WHATSAPP · +55 13 99633-9215</a>
+              <a href="https://www.linkedin.com/in/dev-marcelo-souza-581293413/" class="contact-link" data-type="linkedin" data-value="https://www.linkedin.com/in/dev-marcelo-souza-581293413/" target="_blank" rel="noopener">LINKEDIN · linkedin.com/in/dev-marcelo-souza-581293413</a>
+              <a href="https://github.com/Marcelo-DevPythonSec23" class="contact-link" data-type="github" data-value="https://github.com/Marcelo-DevPythonSec23" target="_blank" rel="noopener">GITHUB · github.com/Marcelo-DevPythonSec23</a>
             </div>
-            <div class="form-field">
-              <label for="message">Mensagem</label>
-              <textarea id="message" name="message" rows="5" placeholder="Descreva seu desafio..." required></textarea>
-              <span class="field-error" id="messageError"></span>
-            </div>
-            <button type="submit" class="button button-primary">Enviar Mensagem</button>
-            <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
-          </form>
+
+            <div class="status-line"><span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES</div>
+          </div>
+        </div>
+
+        <div class="contact-note reveal">
+          <p>Segurança não é sobre sistemas. É sobre entender e prever decisões.</p>
         </div>
       </section>
     </main>
